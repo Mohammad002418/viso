@@ -32,11 +32,14 @@ alter table public.companies enable row level security;
 alter table public.excel_imports enable row level security;
 alter table public.financial_records enable row level security;
 
+drop policy if exists "own company" on public.companies;
 create policy "own company" on public.companies for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "own imports" on public.excel_imports;
 create policy "own imports" on public.excel_imports for all
   using (exists (select 1 from public.companies c where c.id = company_id and c.user_id = auth.uid()))
   with check (exists (select 1 from public.companies c where c.id = company_id and c.user_id = auth.uid()));
+drop policy if exists "own records" on public.financial_records;
 create policy "own records" on public.financial_records for all
   using (exists (select 1 from public.companies c where c.id = company_id and c.user_id = auth.uid()))
   with check (exists (select 1 from public.companies c where c.id = company_id and c.user_id = auth.uid()));
