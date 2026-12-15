@@ -1,0 +1,1 @@
+module.exports={content:['./app/**/*.{js,jsx}','./components/**/*.{js,jsx}'],theme:{extend:{colors:{bg:'var(--bg)',card:'var(--card)',ink:'var(--ink)',mute:'var(--mute)',line:'var(--line)',navy:'#0B1120',brand:{DEFAULT:'var(--b6)',700:'var(--b7)',500:'var(--b5)',100:'var(--b1)',50:'var(--b0)'}}}},plugins:[]};

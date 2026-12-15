@@ -1,0 +1,36 @@
+{
+  "name": "viso-next",
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:owasp": "node tests/owasp.test.mjs",
+    "test:all": "npm run build && npm test && npm run test:owasp"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "chart.js": "^4.6.3",
+    "next": "^16.5.1",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-chartjs-2": "^6.0.0",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.28"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "description": "VISO - Visualize Your Data (Next.js + Supabase)",
+  "license": "MIT"
+}

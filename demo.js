@@ -1,0 +1,4 @@
+const ACC=[['1101','النقدية / Cash',0],['1201','العملاء / Receivables',0],['2101','الموردون / Payables',1],['4101','المبيعات / Sales',1],['5101','تكلفة المبيعات / COGS',0],['5201','الرواتب / Salaries',0],['5301','الإيجار / Rent',0],['5401','التسويق / Marketing',0]];
+export function gen(y,m){let s=y*13+m*7;const rnd=()=>(s=(s*9301+49297)%233280)/233280,g=1+(y-2025)*.12+m*.015;
+  return ACC.map(([c,n,cr])=>{const a=Math.round((8000+rnd()*40000)*g*100)/100,d=cr?Math.round(a*.1*100)/100:a,k=cr?a:Math.round(a*.12*100)/100;return{account_code:c,account_name:n,debit:d,credit:k,balance:Math.round((d-k)*100)/100,transaction_date:`${y}-${String(m).padStart(2,'0')}-${String(5+Math.floor(rnd()*20)).padStart(2,'0')}`,notes:''}})}
+export const demoRows=()=>{const o=[];for(const[y,n]of[[2025,12],[2026,9]])for(let m=1;m<=n;m++)o.push(...gen(y,m).map(r=>({y,m,...r})));return o};
