@@ -17,7 +17,7 @@ export default function Login() {
   return (
     <div className="min-h-dvh grid place-items-center p-4" style={{ background: 'var(--bg)' }}>
       <div className="box p-6 w-full max-w-sm space-y-3">
-        <div className="flex items-center gap-2"><div className="w-10 h-10 rounded-xl bg-brand grid place-items-center font-extrabold text-white">V</div><div className="font-extrabold text-lg">VISO</div></div>
+        <img src="/brand/viso-logo.jpg" alt={`VISO – ${t('tag')}`} className="block mx-auto w-full max-w-[200px] sm:max-w-[260px] h-auto" />
         {!CLOUD ? <><p className="text-sm text-mute">{t('local')}</p><Link className="btn pri block text-center" href={`/${lang}/dashboard`}>{t('nav_dash')}</Link></> : <>
           <div className="font-bold">{t(up ? 'signup' : 'login')}</div>
           {up && <label className="text-xs text-mute grid gap-1"><span>{t('aname')}</span><input value={name} maxLength={100} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>}
