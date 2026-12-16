@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useApp } from './AppProvider';
+import Logo from './Logo';
 import { emailOk, passwordOk } from '@/lib/logic';
 export default function Login() {
   const { t, lang, CLOUD, signIn, signUp } = useApp(), router = useRouter(), [up, setUp] = useState(false), [name, setName] = useState(''), [email, setEmail] = useState(''), [pass, setPass] = useState(''), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false);
@@ -17,7 +18,7 @@ export default function Login() {
   return (
     <div className="min-h-dvh grid place-items-center p-4" style={{ background: 'var(--bg)' }}>
       <div className="box p-6 w-full max-w-sm space-y-3">
-        <img src="/brand/viso-logo.jpg" alt={`VISO – ${t('tag')}`} className="block mx-auto w-full max-w-[200px] sm:max-w-[260px] h-auto" />
+        <Logo tagline={t('tag')} className="justify-center" />
         {!CLOUD ? <><p className="text-sm text-mute">{t('local')}</p><Link className="btn pri block text-center" href={`/${lang}/dashboard`}>{t('nav_dash')}</Link></> : <>
           <div className="font-bold">{t(up ? 'signup' : 'login')}</div>
           {up && <label className="text-xs text-mute grid gap-1"><span>{t('aname')}</span><input value={name} maxLength={100} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>}
