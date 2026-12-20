@@ -41,7 +41,7 @@ npm run test:all     # الكل
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
    ```
-4. **Authentication → URL Configuration**: أضف `http://localhost:3000` ورابط Netlify لاحقًا. **لا تستخدم مفتاح service_role أبدًا.**
+4. **Authentication → URL Configuration**: أضف `http://localhost:3000` ورابط Netlify لاحقًا (مثال: `https://viso-manager.netlify.app`). اجعل **Site URL** هو رابط موقعك الحقيقي، وإلا ستفتح رسالة تأكيد البريد صفحة غير موجودة. **لا تستخدم مفتاح service_role أبدًا.**
 
 ## الرفع على GitHub
 ```bash

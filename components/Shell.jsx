@@ -15,6 +15,13 @@ export default function Shell({ children }) {
   if (!ready || (CLOUD && !user)) return <div className="min-h-dvh grid place-items-center text-mute">…</div>;
   const cur = NAV.find(([p]) => path.includes('/' + p)) || NAV[0], other = lang === 'ar' ? 'en' : 'ar', name = co.name || 'VISO';
   const pick = (b) => setBrand(brand === b ? 'blue' : b);
+  const switcher = (cls) => (
+            <div className={`items-center gap-1 px-1.5 py-1 rounded-2xl border border-line ${cls}`} style={{ background: 'var(--bg)' }}>
+    <button className="th w-9 h-9 grid place-items-center rounded-xl" aria-pressed={brand === 'violet'} aria-label="Violet" onClick={() => pick('violet')}><span className="w-3.5 h-3.5 rounded-full" style={{ background: '#7C5CE0' }} /></button>
+    <button className="th w-9 h-9 grid place-items-center rounded-xl" aria-pressed={brand === 'emerald'} aria-label="Teal" onClick={() => pick('emerald')}><span className="w-3.5 h-3.5 rounded-full" style={{ background: '#0D9488' }} /></button>
+    <button className="th w-9 h-9 grid place-items-center rounded-xl" aria-pressed={mode === 'dark'} aria-label="Light / Dark" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>{mode === 'dark' ? '☾' : '☀'}</button>
+  </div>
+  );
   return (
     <div className="min-h-dvh md:flex">
       <aside className="side hidden md:flex md:w-[72px] lg:w-72 shrink-0 flex-col p-3 lg:p-4 sticky top-0 h-dvh border-e border-line" style={{ background: 'var(--card)' }}>
@@ -24,19 +31,22 @@ export default function Shell({ children }) {
       </aside>
       <div className="flex-1 min-w-0 pb-24 md:pb-0">
         <header className="sticky top-0 z-10 border-b border-line px-4 md:px-8 h-16 flex items-center justify-between" style={{ background: 'var(--card)' }}>
-          <div className="min-w-0 flex items-center gap-3"><div className="md:hidden shrink-0"><Logo variant="mark" className="h-8" /></div><div className="min-w-0"><h1 className="font-bold text-base sm:text-lg truncate">{t(cur[1])}</h1><p className="hidden sm:block text-xs text-mute truncate">{t('sub_' + { dashboard: 'dash', upload: 'up', profile: 'prof' }[cur[0]])}</p></div></div>
+          <div className="min-w-0 flex items-center gap-3"><div className="md:hidden shrink-0"><Logo variant="mark" className="h-8" /></div><div className="min-w-0"><h1 className="font-bold text-base sm:text-lg truncate">{t(cur[1])}</h1><p className="text-[11px] sm:text-xs text-mute truncate leading-tight">{t('sub_' + { dashboard: 'dash', upload: 'up', profile: 'prof' }[cur[0]])}</p></div></div>
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-1 px-1.5 py-1 rounded-2xl border border-line" style={{ background: 'var(--bg)' }}>
-              <button className="th w-9 h-9 grid place-items-center rounded-xl" aria-pressed={brand === 'violet'} aria-label="Violet" onClick={() => pick('violet')}><span className="w-3.5 h-3.5 rounded-full" style={{ background: '#7C5CE0' }} /></button>
-              <button className="th w-9 h-9 grid place-items-center rounded-xl" aria-pressed={brand === 'emerald'} aria-label="Teal" onClick={() => pick('emerald')}><span className="w-3.5 h-3.5 rounded-full" style={{ background: '#0D9488' }} /></button>
-              <button className="th w-9 h-9 grid place-items-center rounded-xl" aria-pressed="true" aria-label="Light / Dark" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>{mode === 'dark' ? '☾' : '☀'}</button>
-            </div>
+            {switcher('hidden sm:flex')}
             <span className="hidden md:inline-flex px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs font-bold text-brand-700">{name} | {co.curr}</span>
             <Link className="btn sec" href={`/${other}/${cur[0]}`}>{t('lang')}</Link>
             {CLOUD && <button className="btn sec" onClick={async () => { await signOut(); router.replace(`/${lang}/login`); }}>{t('logout')}</button>}
           </div>
         </header>
-        <main className="p-4 md:p-8 max-w-7xl mx-auto">{children}</main>
+        <main className="p-4 md:p-8 max-w-7xl mx-auto">
+          {/* phones/tablets: the same company badge and theme controls the laptop header shows */}
+          <div className="md:hidden flex items-center justify-between gap-2 mb-4 noprint">
+            <span className="min-w-0 truncate px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs font-bold text-brand-700">{name} | {co.curr}</span>
+            {switcher('flex sm:hidden shrink-0')}
+          </div>
+          {children}
+        </main>
       </div>
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-20 grid grid-cols-3 border-t border-line" style={{ background: 'var(--card)' }}>{NAV.map(([p, k, d]) => <Link key={p} href={`/${lang}/${p}`} className={`min-h-[56px] py-2 flex flex-col items-center justify-center gap-0.5 text-xs ${cur[0] === p ? 'text-brand font-bold' : 'text-mute'}`}><Icon d={d} />{t(k)}</Link>)}</nav>
     </div>

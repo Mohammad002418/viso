@@ -28,7 +28,7 @@ export default function AppProvider({ lang, children }) {
     lang, t, CLOUD, user, ready, co, rec, imp,
     async signIn(email, password) { const r = await supabase.auth.signInWithPassword({ email, password }); if (r.error) throw r.error; await load(r.data.user); },
     async signUp(email, password, name) {
-      const r = await supabase.auth.signUp({ email, password, options: { data: { name: String(name || '').slice(0, 100) } } });
+      const r = await supabase.auth.signUp({ email, password, options: { data: { name: String(name || '').slice(0, 100) }, emailRedirectTo: `${window.location.origin}/${lang}/login` } });
       if (r.error) throw r.error; if (!r.data.session) return 'confirm'; await load(r.data.user); return 'ok';
     },
     async signOut() { await supabase.auth.signOut(); reset(); },
